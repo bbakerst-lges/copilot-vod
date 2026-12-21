@@ -376,19 +376,27 @@ const views={};
 let isAdminUser=false;
 function applyDoc(doc){if(doc&&'role' in doc){isAdminUser=doc.role==='admin';document.body.classList.toggle('isAdmin',isAdminUser)}data=Array.isArray(doc?.courses)?doc.courses:[];meta=Object.assign({discussion:''},doc?.meta||{});baseUpdatedAt=doc?.updated_at||null}
 let saveTimer=null;
-let dirty=false,saving=false;
+let dirty=false,editVer=0,savedVer=0,savePromise=null;
 function setState(t){const el=document.getElementById('saveState');if(el)el.textContent=t}
 function markDirty(on){dirty=on;const b=document.getElementById('fileSaveBtn');if(b)b.classList.toggle('dirty',on);if(on)setState('저장 대기 중…')}
-/* 편집하면 1.5초 뒤 Supabase에 자동 저장 */
-function saveData(){markDirty(true);clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1500)}
-async function saveNow(){
-  clearTimeout(saveTimer);if(!editMode||!editPw||saving)return;if(!dirty){toast('이미 저장된 상태입니다');return}
-  saving=true;setState('저장 중…');
-  const {data:ts,error}=await db.rpc('cur_save',{p_email:loginEmail,p_pw:editPw,p_doc:{courses:data,meta},p_base:baseUpdatedAt});
-  saving=false;
-  if(error){setState('저장 실패');alert('저장하지 못했습니다: '+error.message);return}
-  baseUpdatedAt=ts;markDirty(false);const t=new Date(ts);setState(`저장됨 · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`);
-  if(dirty)saveData();
+/* 편집하면 1.5초 뒤 Supabase에 자동 저장. 저장하는 동안 입력한 내용도 빠짐없이 이어서 저장합니다 */
+function saveData(){editVer++;markDirty(true);clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow(true),1500)}
+async function saveNow(auto){
+  clearTimeout(saveTimer);
+  if(savePromise)await savePromise;
+  if(!editPw)return false;
+  if(savedVer===editVer){markDirty(false);if(!auto)toast('이미 저장된 상태입니다');return true}
+  const v=editVer;
+  savePromise=(async()=>{
+    setState('저장 중…');
+    const {data:ts,error}=await db.rpc('cur_save',{p_email:loginEmail,p_pw:editPw,p_doc:{courses:data,meta},p_base:baseUpdatedAt});
+    if(error){setState('저장 실패');alert('저장하지 못했습니다: '+error.message);return false}
+    baseUpdatedAt=ts;savedVer=v;const t=new Date(ts);
+    setState(`저장됨 · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`);
+    return true})();
+  const ok=await savePromise;savePromise=null;
+  if(ok){if(savedVer===editVer)markDirty(false);else return saveNow(auto)}
+  return ok;
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(editMode)saveNow();else toast('편집 모드에서 저장할 수 있습니다')}});
@@ -399,7 +407,7 @@ async function importLocal(file){
   try{if(/\.json$/i.test(file.name))doc=JSON.parse(text);else{const d=new DOMParser().parseFromString(text,'text/html');doc=JSON.parse(d.getElementById('savedData')?.textContent||'null')}}catch(e){}
   if(!doc||!Array.isArray(doc.courses)){alert('가져올 내용을 찾지 못했습니다. 로컬 페이지에서 \'파일로 저장\'까지 마친 curriculum.html을 선택해 주세요.');return}
   if(!confirm(`과정 ${doc.courses.length}개를 가져옵니다. 지금 서버에 있는 내용은 모두 이 내용으로 바뀝니다. 계속할까요?`))return;
-  data=doc.courses;meta=Object.assign({discussion:''},doc.meta||{});renderAll();markDirty(true);await saveNow();toast('로컬 파일 내용을 가져와 저장했습니다');
+  data=doc.courses;meta=Object.assign({discussion:''},doc.meta||{});renderAll();editVer++;markDirty(true);await saveNow();toast('로컬 파일 내용을 가져와 저장했습니다');
 }
 
 const $=s=>document.querySelector(s);
@@ -539,12 +547,12 @@ $('#pwForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('
 $('#pwCancel').addEventListener('click',closePw);
 $('#pwModal').addEventListener('click',e=>{if(e.target.id==='pwModal')closePw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pwModal').classList.contains('on'))closePw()});
-$('#fileSaveBtn').addEventListener('click',saveNow);
+$('#fileSaveBtn').addEventListener('click',()=>saveNow(false));
 $('#importBtn').addEventListener('click',async()=>{
   let old=null;try{old=JSON.parse(localStorage.getItem('lges-curriculum-v3')||'null')}catch(e){}
   if(old&&Array.isArray(old.courses)&&old.courses.length){const when=old.savedAt?new Date(old.savedAt).toLocaleString('ko-KR'):'';
     if(confirm(`이 브라우저에 이전 버전에서 편집한 내용이 남아 있습니다.\n(과정 ${old.courses.length}개${when?', 마지막 편집 '+when:''})\n\n이 내용을 가져올까요?\n[취소]를 누르면 파일을 직접 고를 수 있습니다.`)){
-      data=old.courses;meta=Object.assign({discussion:''},old.meta||{});renderAll();markDirty(true);await saveNow();toast('이전 내용을 가져와 저장했습니다');return}}
+      data=old.courses;meta=Object.assign({discussion:''},old.meta||{});renderAll();editVer++;markDirty(true);await saveNow();toast('이전 내용을 가져와 저장했습니다');return}}
   $('#importFile').click()});
 $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importLocal(f)});
 $('#editBtn').addEventListener('click',async()=>{if(editMode){if(dirty)await saveNow();if(dirty&&!confirm('저장되지 않은 변경이 있습니다. 그래도 편집을 끝낼까요?'))return;editUnlocked=false;editPw='';setEdit(false);setState('');return}

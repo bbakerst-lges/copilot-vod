@@ -1,11 +1,9 @@
 <!doctype html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LGES AI Learning Path</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --ink:#121a2c;--ink2:#38435d;--muted:#7a849a;--line:#e4e8f0;--line2:#eef1f6;
@@ -122,12 +120,8 @@ td select,td input[type=date]{width:100%;padding:5px 6px}
 .globalDiscuss{margin-top:28px}
 .discuss.big{margin:0;padding:20px 26px 22px;border-radius:20px}
 .discuss.big .dBody{font-size:15px}
-.discuss.big .dHead{flex-wrap:wrap;row-gap:10px}
-.dFiles{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.dFile{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #ecd6ab;color:#8a560c;font-size:12.5px;font-weight:700;text-decoration:none;letter-spacing:-.01em;transition:background .15s,border-color .15s,transform .15s}
-.dFile em{font-style:normal;font-size:11px;font-weight:600;color:#b8a88c}
-.dFile:hover{background:#fff3dc;border-color:#d98a1c;transform:translateY(-1px)}
-@media(max-width:760px){.dFiles{margin-left:0;justify-content:flex-start;width:100%}}
+.dSub{margin-left:auto;font-size:12px;color:#b8a88c;font-weight:600}
+@media(max-width:760px){.dSub{display:none}}
 
 /* ---------- 잠금 화면 ---------- */
 .gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#0e1530;color:#fff;overflow:hidden}
@@ -262,21 +256,20 @@ th:nth-child(1){width:52px}th:nth-child(2){width:200px}th:nth-child(4){width:96p
 
 @media(max-width:1080px){html{scroll-padding-top:64px}.layout{grid-template-columns:1fr}.toc{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow:auto;background:#f5f6f9ee;padding:8px 0;backdrop-filter:blur(6px)}.toc h4{display:none}.toc a{border-left:0;border-bottom:2px solid var(--line);padding:8px 12px;white-space:nowrap}.toc a.active{border-bottom-color:var(--c)}.content{grid-template-columns:1fr}.aside{border-right:0;border-bottom:1px solid var(--line2)}}
 @media(max-width:760px){.wrap{padding:14px 12px 60px}.hero{padding:28px 22px;border-radius:20px}.heroTop{flex-direction:column}.heroRight{align-items:flex-start}.heroActions{justify-content:flex-start}.stats{gap:26px}.blockHead{flex-direction:column;align-items:stretch}.cover,.chapters{padding-left:22px;padding-right:22px}.cover{padding-top:70px}.bigNum{font-size:120px}.quote{padding:26px 22px 24px 70px}.quote:before{left:20px}.quote div{font-size:18px}.aside{padding:24px 22px}.chList{grid-template-columns:1fr}.tools{left:22px;right:auto}}
-#printBtn,#importBtn{display:none}
-.editing #printBtn,.editing #importBtn{display:inline-block}
-.saveState{font-size:12px;color:#ffffff99;font-weight:600;min-height:16px}
+#printBtn{display:none}
+.editing #printBtn{display:inline-block}
 @media print{body:not(.printing) .wrap,body:not(.printing) .gate,body:not(.printing) .fmtBar,body:not(.printing) .toast{display:none!important}body:not(.printing):before{content:"이 페이지는 인쇄할 수 없습니다. 편집 모드에서 'PDF로 저장'을 이용하세요.";display:block;padding:40px;font-size:14px;color:#555}body{background:#fff}.heroActions,.tools,.search,.toc,.addCard,.tableTools,.fmtBar{display:none!important}.layout{grid-template-columns:1fr}.course{break-inside:avoid-page;box-shadow:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body class="locked">
 <div class="gate" id="gate">
-  <svg class="bgArt" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gg" cx="78%" cy="18%" r="75%"><stop offset="0" stop-color="#5b46b0"/><stop offset=".55" stop-color="#2a2466"/><stop offset="1" stop-color="#0e1530" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="800" fill="url(#gg)"/><g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="960" cy="150" r="140"/><circle cx="960" cy="150" r="240"/><circle cx="960" cy="150" r="340"/><circle cx="960" cy="150" r="440"/></g><path d="M80 700 C 380 600, 520 680, 760 520 S 1100 330, 1260 300" fill="none" stroke="#c4a36a" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+  <svg class="bgArt" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gg" cx="78%" cy="18%" r="75%"><stop offset="0" stop-color="#5b46b0"></stop><stop offset=".55" stop-color="#2a2466"></stop><stop offset="1" stop-color="#0e1530" stop-opacity="0"></stop></radialGradient></defs><rect width="1200" height="800" fill="url(#gg)"></rect><g fill="none" stroke="#fff" stroke-opacity=".07"><circle cx="960" cy="150" r="140"></circle><circle cx="960" cy="150" r="240"></circle><circle cx="960" cy="150" r="340"></circle><circle cx="960" cy="150" r="440"></circle></g><path d="M80 700 C 380 600, 520 680, 760 520 S 1100 330, 1260 300" fill="none" stroke="#c4a36a" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"></path></svg>
   <div class="gateBox">
-    <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></div>
     <div class="eyebrow">LGES AI Learning</div>
     <h1>교육 과정 커리큘럼</h1>
     <p>이 페이지는 관계자만 볼 수 있습니다.<br>안내받은 비밀번호를 입력해 주세요.</p>
-    <form id="gateForm" autocomplete="off"><input id="gatePw" type="password" placeholder="비밀번호" aria-label="페이지 비밀번호" autofocus><button type="submit">입장</button></form>
+    <form id="gateForm" autocomplete="off"><input id="gatePw" type="password" placeholder="비밀번호" aria-label="페이지 비밀번호" autofocus=""><button type="submit">입장</button></form>
     <div class="gateErr" id="gateErr" aria-live="polite"></div>
   </div>
 </div>
@@ -284,11 +277,11 @@ th:nth-child(1){width:52px}th:nth-child(2){width:200px}th:nth-child(4){width:96p
 <main class="wrap">
   <section class="hero">
     <svg class="bgArt" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs><radialGradient id="hg" cx="80%" cy="10%" r="70%"><stop offset="0" stop-color="#5b46b0"/><stop offset=".55" stop-color="#2a2466"/><stop offset="1" stop-color="#0e1530" stop-opacity="0"/></radialGradient></defs>
-      <rect width="1200" height="420" fill="url(#hg)"/>
-      <g fill="none" stroke="#ffffff" stroke-opacity=".08"><circle cx="1040" cy="60" r="120"/><circle cx="1040" cy="60" r="200"/><circle cx="1040" cy="60" r="280"/><circle cx="1040" cy="60" r="360"/></g>
-      <path d="M560 380 C 720 300, 820 340, 960 250 S 1150 150, 1240 120" fill="none" stroke="#c4a36a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
-      <g fill="#c4a36a"><circle cx="760" cy="318" r="4"/><circle cx="960" cy="250" r="4"/><circle cx="1150" cy="150" r="4"/></g>
+      <defs><radialGradient id="hg" cx="80%" cy="10%" r="70%"><stop offset="0" stop-color="#5b46b0"></stop><stop offset=".55" stop-color="#2a2466"></stop><stop offset="1" stop-color="#0e1530" stop-opacity="0"></stop></radialGradient></defs>
+      <rect width="1200" height="420" fill="url(#hg)"></rect>
+      <g fill="none" stroke="#ffffff" stroke-opacity=".08"><circle cx="1040" cy="60" r="120"></circle><circle cx="1040" cy="60" r="200"></circle><circle cx="1040" cy="60" r="280"></circle><circle cx="1040" cy="60" r="360"></circle></g>
+      <path d="M560 380 C 720 300, 820 340, 960 250 S 1150 150, 1240 120" fill="none" stroke="#c4a36a" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"></path>
+      <g fill="#c4a36a"><circle cx="760" cy="318" r="4"></circle><circle cx="960" cy="250" r="4"></circle><circle cx="1150" cy="150" r="4"></circle></g>
     </svg>
     <div class="heroTop">
       <div>
@@ -296,11 +289,9 @@ th:nth-child(1){width:52px}th:nth-child(2){width:200px}th:nth-child(4){width:96p
         <h1>Copilot 교육 과정<br><em>커리큘럼 수립</em></h1>
       </div>
       <div class="heroRight"><div class="owner">담당자: 직무역량개발팀 서홍우 책임</div>
-      <div class="saveState" id="saveState" aria-live="polite"></div>
       <div class="heroActions">
         <button class="heroBtn" id="printBtn" type="button">PDF로 저장</button>
-        <button class="heroBtn" id="importBtn" type="button">로컬 파일 가져오기</button><input type="file" id="importFile" accept=".html,.htm,.json" hidden>
-        <button class="heroBtn fileSave" id="fileSaveBtn" type="button">저장</button>
+        <button class="heroBtn fileSave" id="fileSaveBtn" type="button">파일로 저장</button>
         <button class="heroBtn" id="editBtn" type="button">편집 모드</button>
       </div></div>
     </div>
@@ -308,13 +299,13 @@ th:nth-child(1){width:52px}th:nth-child(2){width:200px}th:nth-child(4){width:96p
   </section>
 
   <section class="block globalDiscuss">
-    <div class="discuss big"><div class="dHead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3Z"/><path d="M19 9h1a1 1 0 0 1 1 1v10l-3-2h-6a1 1 0 0 1-1-1v-1"/></svg><h3>논의 Point · 전체 공통</h3><div class="dFiles" aria-label="참고 자료 내려받기"><a class="dFile" href="files/copilot-studio-start-guide.html" download="AI_에이전트_Copilot_Studio_시작설명서_v1.0_배포용.html" title="Copilot Studio 시작설명서 v1.0 내려받기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Copilot Studio 시작설명서</span><em>v1.0</em></a><a class="dFile" href="files/m365-copilot-agent-builder-start-guide.html" download="AI_에이전트_M365_Copilot_에이전트_빌더_시작설명서_v1.0_배포용.html" title="M365 Copilot 에이전트 빌더 시작설명서 v1.0 내려받기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>M365 Copilot 에이전트 빌더 시작설명서</span><em>v1.0</em></a><a class="dFile" href="files/copilot-studio-solution-manual.html" download="AI_에이전트_Copilot_Studio_솔루션_매뉴얼_v1.0_배포용.html" title="Copilot Studio 솔루션 매뉴얼 v1.0 내려받기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Copilot Studio 솔루션 매뉴얼</span><em>v1.0</em></a></div></div><div class="dBody" id="globalDiscussion" data-key="globalDiscussion" data-rich></div></div>
+    <div class="discuss big"><div class="dHead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3Z"></path><path d="M19 9h1a1 1 0 0 1 1 1v10l-3-2h-6a1 1 0 0 1-1-1v-1"></path></svg><h3>논의 Point · 전체 공통</h3><span class="dSub">특정 과정에 속하지 않는 공통 논의 사항</span></div><div class="dBody" id="globalDiscussion" data-key="globalDiscussion" data-rich=""></div></div>
   </section>
 
   <section class="block">
     <div class="blockHead">
       <div><div class="kicker">COURSES</div><h2>교육 과정</h2></div>
-      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="모듈명, 내용으로 검색" aria-label="커리큘럼 검색"></label>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="search" type="search" placeholder="모듈명, 내용으로 검색" aria-label="커리큘럼 검색"></label>
     </div>
     <div class="statusFilter" id="statusFilter" role="group" aria-label="개발 상태로 보기"></div>
     <div class="cards" id="cards"></div>
@@ -331,20 +322,20 @@ th:nth-child(1){width:52px}th:nth-child(2){width:200px}th:nth-child(4){width:96p
     <select id="fmtWeight" aria-label="글자 굵기"><option value="">굵기</option><option value="300">가늘게</option><option value="400">보통</option><option value="600">중간</option><option value="800">굵게</option></select></div>
   <div class="grp" id="fmtColors" aria-label="글자색"></div>
   <div class="grp" id="fmtHls" aria-label="형광펜"></div>
-  <div class="grp"><button class="fb" data-cmd="justifyLeft" type="button" title="왼쪽 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button><button class="fb" data-cmd="justifyCenter" type="button" title="가운데 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button><button class="fb" data-cmd="justifyRight" type="button" title="오른쪽 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button></div>
+  <div class="grp"><button class="fb" data-cmd="justifyLeft" type="button" title="왼쪽 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h14"></path></svg></button><button class="fb" data-cmd="justifyCenter" type="button" title="가운데 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M5 18h14"></path></svg></button><button class="fb" data-cmd="justifyRight" type="button" title="오른쪽 정렬"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M10 12h10M6 18h14"></path></svg></button></div>
   <div class="grp"><button class="fb" data-cmd="removeFormat" type="button" title="서식 지우기" style="font-size:12px">서식 지우기</button><span class="fmtTarget" id="fmtTarget">글자를 선택하세요</span></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script id="savedData" type="application/json">{"savedAt":1797480659224,"courses":[{"id":"c1","name":"(가칭) M365 App","icon":"spark","color":"#2f6fe4","track":"main","level":"기초","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 App","instructor":"","tagline":"M365 App에서 활용하는 실습, 유용한 TIp 위주로 내용 구성 필요","goal":"","outcomes":[],"modules":[{"title":"","details":"","type":"","memo":"","status":"planned","target":""}],"status":"planned","target":"","discussion":""},{"id":"c2","name":"M365 Copilot","icon":"bot","color":"#6d4aff","track":"main","level":"기초","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 App, Copilot","instructor":"MS 홍수정 매니저","tagline":"업무 데이터와 프롬프트 활용을 기반으로 Excel·Word·PowerPoint Copilot을 활용한 문서 업무, Researcher·Analyst를 활용한 조사·분석, Agent Builder를 활용한 맞춤형 에이전트 구성, Cowork를 활용한 다단계 업무 수행 방법을 실습 중심으로 학습한다.","goal":"","outcomes":[],"modules":[{"title":"새로운 업무 방식을 위한 Copilot","details":"","type":"이론","memo":"","status":"done","target":""},{"title":"Copilot 기본 환경 설정","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Copilot Chat) 프롬프트 4요소 &amp; 내 파일 참조","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Excel Copilot) 공정 불량 분석 ","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Word, PPT Copilot) 보고서 작성","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"Teams Copilot 및 전자 필기장 활용","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Pre-built Agent) 브리핑 자료 작성 및 생산 데이터 분석","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Agent builder) 사내 소통 도우미 및 신입 온보딩 도우미 Agent","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"Cowork에 내 업무 위임하기","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습/Cowork) 아침 브리핑 및 RFP 분석 보고서","details":"","type":"실습","memo":"","status":"planned","target":""}],"status":"done","target":""},{"id":"c3","name":"Copilot Studio","icon":"chat","color":"#b8862f","track":"side","level":"심화","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 Copilot, Copilot Studio","instructor":"","tagline":"Copilot Studio 기반의 Agent 설계와 지식 구성, 도구·플로우 연계, 권한 및 위험 통제, 실패 처리와 승인 프로세스,&nbsp;\u003cspan>토픽 설계, 테스트·평가 및 최적화 방법을 가상의 IT Helpdesk Agent를 제작해보는 실습 중심으로 학습한다.\u003c/span>","goal":"Copilot Studio 기반의 Agent 설계와 지식 구성, 도구·플로우 연계, 권한 및 위험 통제, 실패 처리와 승인 프로세스,\u003cdiv>토픽 설계, 테스트·평가 및 최적화 방법을 가상의 IT Helpdesk Agent를 제작해보는 실습 중심으로 학습한다.\u003c/div>","outcomes":[],"modules":[{"title":"Agent 기본 설계","details":"예제: IT Helpdesk 접수 Agent 구축","type":"이론","memo":"","status":"planned","target":""},{"title":"Agent 구성 이해","details":"","type":"이론","memo":"","status":"done","target":""},{"title":"(실습) Agent 생성","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) Agent 구성 요소의 역할  지식·지침 설계","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) 도구 설계 및 플로우","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) 지침 추가：도구 사용 순서와 확인 규칙새 모듈","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) 실패 처리 및 사용자 승인 Flow⑴","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) 사용자 승인 Flow(2) 및 금지·안내 토픽 ","details":"","type":"실습","memo":"","status":"done","target":""},{"title":"(실습) Agent 평가 및 설계 점검","details":"","type":"실습","memo":"","status":"done","target":""}],"status":"done","target":""},{"id":"c4","name":"(가칭) Copilot Studio_제조 실습","icon":"rocket","color":"#0f8b8d","track":"main","level":"심화","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 Copilot, Copilot Studio","instructor":"","tagline":"","goal":"","outcomes":[],"modules":[{"title":"","details":"","type":"","memo":"","status":"planned","target":""}],"status":"planned","target":""},{"id":"cmxptujyg","name":"(가칭) Copilot Studio_R&D 실습","icon":"book","color":"#0f8b8d","track":"main","level":"심화","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 Copilot, Copilot Studio","instructor":"","status":"planned","target":"","tagline":"과정 소개를 입력하세요.","goal":"교육 목표를 입력하세요","outcomes":[],"modules":[]},{"id":"cmxptur0f","name":"(가칭) Copilot Studio_Staff 실습","icon":"book","color":"#0f8b8d","track":"main","level":"심화","audience":"전 직원","format":"VOD(이러닝)","prep":"M365 Copilot, Copilot Studio","instructor":"","status":"planned","target":"","tagline":"과정 소개를 입력하세요.","goal":"교육 목표를 입력하세요","outcomes":[],"modules":[]}],"meta":{"discussion":"- VoE가 나오는 부분 : 사용법이 아니라, \"내 업무에 어떻게\" 써야 하는 거지?\n- M365 Outlook은 사용하지 않는다.\u003cdiv>- MS 기본 제공 외 대부분의 MCP/커넥터 등은 막혀있는 상태 (outlook은 열려는 있으나, 연결이 되지 않음)\u003c/div>"}}</script>
 <script>
+/* 파일로 저장할 때 쓸 원본 페이지 (화면을 그리기 전에 복사) */
+const PRISTINE='<!doctype html>\n'+document.documentElement.outerHTML;
 /* ============================================================
-   Supabase 연결 정보 (Project Settings > API Keys 에서 복사)
-   publishable(anon) 키만 넣으세요. secret / service_role 키는 절대 넣지 마세요.
+   저장소: 지금은 브라우저(localStorage).
+   나중에 Supabase 연결 시 loadData()/saveData() 두 함수만 바꾸면 됩니다.
    ============================================================ */
-const SUPABASE_URL='https://oafrcrkpucdygtpkupks.supabase.co';
-const SUPABASE_KEY='sb_publishable_0NMIF9Uef9dHLKStsAyLQw_ropNqJpd';
-let db=null;try{db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.error(e)}
-
+const STORAGE_KEY='lges-curriculum-v3';
 
 const TYPES={
   '영상':{c:'#3b6fd8',i:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>'},
@@ -363,40 +354,89 @@ const ICONS={
 };
 const COURSE_COLORS=['#2f6fe4','#6d4aff','#0f8b8d','#3f7d3a','#b8862f','#d9792b','#c2416b','#5f6b85'];
 
-
+const SAMPLE=[
+  {id:'c1',name:'생성형 AI 활용',icon:'spark',color:'#2f6fe4',track:'main',status:'done',target:'',level:'입문',audience:'전 직원',format:'온라인 자기주도',prep:'회사 계정',instructor:'사내 강사',
+   tagline:'문서 작성, 요약, 분석 같은 일상 업무에 생성형 AI를 바로 쓰는 법을 익히는 첫걸음 과정입니다.',
+   goal:'매일 하는 업무 하나를\nAI와 함께 더 빠르게 끝낸다',
+   outcomes:['상황에 맞는 프롬프트를 직접 쓸 수 있다','보고서 초안과 회의록 요약을 AI로 만든다','사내 보안 수칙 안에서 AI를 활용한다'],
+   modules:[
+    {title:'생성형 AI 이해하기',details:'작동 원리, 할 수 있는 일과 한계',type:'이론',memo:''},
+    {title:'보안과 사용 수칙',details:'입력하면 안 되는 정보, 사내 가이드',type:'이론',memo:''},
+    {title:'프롬프트 작성법',details:'역할·맥락·형식을 정하는 방법, 좋은 예와 나쁜 예',type:'실습',memo:''},
+    {title:'업무 시나리오 실습',details:'보고서 초안, 회의록 요약, 메일 작성',type:'실습',memo:''},
+    {title:'마무리 퀴즈',details:'핵심 개념 확인',type:'이론',memo:''}
+   ]},
+  {id:'c2',name:'Copilot studio Workshop',icon:'bot',color:'#6d4aff',track:'main',status:'doing',target:'2027-02-26',level:'중급',audience:'생성형 AI 활용 수료자',format:'온라인 실습형',prep:'M365 계정, Copilot Studio 권한',instructor:'MS 파트너사',
+   tagline:'업무 데이터를 연결한 나만의 Copilot 에이전트를 직접 설계하고 배포까지 해보는 실습 과정입니다.',
+   goal:'우리 팀 업무를 돕는\n에이전트 하나를 직접 완성한다',
+   outcomes:['Copilot Studio로 에이전트를 만들고 배포한다','사내 문서를 지식 소스로 연결한다','Power Automate로 반복 업무를 자동화한다'],
+   modules:[
+    {title:'Copilot Studio 둘러보기',details:'에이전트 구조, 토픽·액션·지식의 관계',type:'이론',memo:''},
+    {title:'첫 에이전트 만들기',details:'템플릿으로 FAQ 에이전트 생성',type:'실습',memo:'실습 파일 제공'},
+    {title:'지식 소스 연결',details:'SharePoint, 문서, 웹 사이트 연결과 답변 품질 조정',type:'실습',memo:''},
+    {title:'대화 흐름 설계',details:'트리거 문구, 분기, 변수 활용',type:'실습',memo:''},
+    {title:'액션과 자동화',details:'Power Automate 흐름 호출, 커넥터 활용',type:'실습',memo:''},
+    {title:'우리 팀 에이전트 기획서',details:'자동화할 업무를 고르고 설계서 작성',type:'실습',memo:''},
+    {title:'완성 에이전트 제출',details:'테스트 결과와 함께 제출, 피드백',type:'실습',memo:''}
+   ]},
+  {id:'c3',name:'코칭',icon:'chat',color:'#b8862f',track:'side',status:'planned',target:'2027-04-30',level:'후속',audience:'워크숍 수료자',format:'온라인 1:1 / 팀',prep:'진행 중인 과제',instructor:'MS 파트너사',
+   tagline:'워크숍 이후 실제 업무에 적용하면서 생기는 문제를 전문가와 함께 풀어가는 후속 코칭입니다.',
+   goal:'만든 에이전트를\n실제 업무에 정착시킨다',
+   outcomes:['막힌 지점을 전문가와 함께 해결한다','에이전트를 팀에 배포하고 피드백을 반영한다'],
+   modules:[
+    {title:'과제 점검',details:'진행 현황 공유, 막힌 지점 진단',type:'이론',memo:''},
+    {title:'문제 해결 코칭',details:'에이전트 구조 개선, 오류 해결',type:'실습',memo:''},
+    {title:'완성과 확산',details:'배포, 팀 내 공유 방법',type:'실습',memo:''}
+   ]},
+  {id:'c4',name:'AX Boot camp',icon:'rocket',color:'#0f8b8d',track:'main',status:'planned',target:'2027-06-30',level:'심화',audience:'선발 인원',format:'온라인 프로젝트형',prep:'부서 업무 현황 자료',instructor:'사내 강사',
+   tagline:'업무 프로세스를 AI 관점에서 다시 설계하는 집중 과정입니다. 문제 정의부터 실행 계획까지 이어집니다.',
+   goal:'부서의 일하는 방식을\nAI 기준으로 다시 설계한다',
+   outcomes:['업무 프로세스에서 AI 적용 지점을 찾는다','도구를 골라 프로토타입을 만든다','효과 지표와 실행 계획을 세운다'],
+   modules:[
+    {title:'AX 전략과 사례',details:'국내외 AX 사례, 우리 회사에 맞는 접근',type:'이론',memo:''},
+    {title:'업무 프로세스 분해',details:'현재 업무를 단계별로 쪼개고 AI 적용 지점 찾기',type:'이론',memo:''},
+    {title:'솔루션 설계',details:'도구 선택과 프로토타입 제작',type:'실습',memo:''},
+    {title:'실행 계획서',details:'효과 측정 지표, 필요 자원, 단계별 계획',type:'실습',memo:''},
+    {title:'최종 발표',details:'결과 공유와 피드백',type:'실습',memo:''}
+   ]}
+];
 
 let meta={discussion:''};
-let data=[],editMode=false,query='',baseUpdatedAt=null,editPw='';
+let data=loadData(),editMode=false,query='';
 const views={};
 /* 파일에 들어 있는 내용과 브라우저에 임시 저장된 내용 중 더 최근 것을 씁니다 */
-/* 서버에서 받은 문서를 화면 데이터로 */
-function applyDoc(doc){data=Array.isArray(doc?.courses)?doc.courses:[];meta=Object.assign({discussion:''},doc?.meta||{});baseUpdatedAt=doc?.updated_at||null}
+function loadData(){let file=null,local=null;
+  try{file=JSON.parse(document.getElementById('savedData').textContent)}catch(e){}
+  try{local=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')}catch(e){}
+  const ok=v=>v&&Array.isArray(v.courses);
+  const pick=ok(file)&&ok(local)?(local.savedAt>file.savedAt?local:file):ok(local)?local:ok(file)?file:null;
+  if(pick&&pick.meta)meta=Object.assign({discussion:''},pick.meta);
+  return pick?pick.courses:JSON.parse(JSON.stringify(SAMPLE))}
 let saveTimer=null;
-let dirty=false,saving=false;
-function setState(t){const el=document.getElementById('saveState');if(el)el.textContent=t}
-function markDirty(on){dirty=on;const b=document.getElementById('fileSaveBtn');if(b)b.classList.toggle('dirty',on);if(on)setState('저장 대기 중…')}
-/* 편집하면 1.5초 뒤 Supabase에 자동 저장 */
-function saveData(){markDirty(true);clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,1500)}
-async function saveNow(){
-  clearTimeout(saveTimer);if(!editMode||!editPw||saving)return;if(!dirty){toast('이미 저장된 상태입니다');return}
-  saving=true;setState('저장 중…');
-  const {data:ts,error}=await db.rpc('cur_save',{p_pw:editPw,p_doc:{courses:data,meta},p_base:baseUpdatedAt});
-  saving=false;
-  if(error){setState('저장 실패');alert('저장하지 못했습니다: '+error.message);return}
-  baseUpdatedAt=ts;markDirty(false);const t=new Date(ts);setState(`저장됨 · ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`);
-  if(dirty)saveData();
-}
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(editMode)saveNow();else toast('편집 모드에서 저장할 수 있습니다')}});
+let fileDirty=false;
+function markDirty(on){fileDirty=on;const b=document.getElementById('fileSaveBtn');if(b)b.classList.toggle('dirty',on)}
+function saveData(){markDirty(true);clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify({savedAt:Date.now(),courses:data,meta}))}catch(e){toast('임시 저장에 실패했습니다')}},400)}
 
-/* 로컬에서 작업한 curriculum.html(파일로 저장한 버전)의 내용을 가져와 서버에 올리기 */
-async function importLocal(file){
-  const text=await file.text();let doc=null;
-  try{if(/\.json$/i.test(file.name))doc=JSON.parse(text);else{const d=new DOMParser().parseFromString(text,'text/html');doc=JSON.parse(d.getElementById('savedData')?.textContent||'null')}}catch(e){}
-  if(!doc||!Array.isArray(doc.courses)){alert('가져올 내용을 찾지 못했습니다. 로컬 페이지에서 \'파일로 저장\'까지 마친 curriculum.html을 선택해 주세요.');return}
-  if(!confirm(`과정 ${doc.courses.length}개를 가져옵니다. 지금 서버에 있는 내용은 모두 이 내용으로 바뀝니다. 계속할까요?`))return;
-  data=doc.courses;meta=Object.assign({discussion:''},doc.meta||{});renderAll();markDirty(true);await saveNow();toast('로컬 파일 내용을 가져와 저장했습니다');
+/* ---------- 파일로 저장: 지금 내용을 담은 HTML 파일을 만듭니다 ---------- */
+let fileHandle=null;
+function buildHtml(){const json=JSON.stringify({savedAt:Date.now(),courses:data,meta}).replace(/</g,'\\u003c');
+  return PRISTINE.replace(/(<script id="savedData" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b)}
+async function saveToFile(){
+  const html=buildHtml();
+  try{
+    if(window.showSaveFilePicker){
+      if(!fileHandle)fileHandle=await showSaveFilePicker({suggestedName:'curriculum.html',types:[{description:'HTML 파일',accept:{'text/html':['.html']}}]});
+      const w=await fileHandle.createWritable();await w.write(new Blob([html],{type:'text/html'}));await w.close();
+      toast(`파일에 저장했습니다 (${fileHandle.name})`);
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='curriculum.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      toast('curriculum.html 파일을 내려받았습니다');
+    }
+    markDirty(false);
+  }catch(e){if(e.name!=='AbortError')toast('파일 저장에 실패했습니다: '+e.message)}
 }
+window.addEventListener('beforeunload',e=>{if(fileDirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(editMode)saveToFile();else toast('편집 모드에서 저장할 수 있습니다')}});
 
 const $=s=>document.querySelector(s);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -488,7 +528,7 @@ function renderCourse(c,i){
     <div class="chapters"><div class="discuss"><div class="dHead">${svg('<path d="M4 17V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3Z"/><path d="M19 9h1a1 1 0 0 1 1 1v10l-3-2h-6a1 1 0 0 1-1-1v-1"/>',17,1.8)}<h3>논의 Point</h3></div><div class="dBody" data-key="discussion" data-rich data-ph="${editMode?'논의할 내용을 자유롭게 입력하세요. (예: 대상 범위, 실습 환경, 외부 강사 필요 여부)':'아직 등록된 논의 Point가 없습니다.'}" ${ce()}>${rich(c.discussion)}</div></div><div class="chHead"><h3>커리큘럼</h3></div>${list}</div>
   </div></section>`;
 }
-function renderCourses(){$('#courses').innerHTML=data.map((c,i)=>(statusFilter&&c.status!==statusFilter)?'':renderCourse(c,i)).join('')||`<div class="empty">등록된 과정이 없습니다.${editMode?' 위의 \'로컬 파일 가져오기\'로 로컬에서 작업한 내용을 올리거나 \'＋ 과정 추가\'로 시작하세요.':''}</div>`;observe()}
+function renderCourses(){$('#courses').innerHTML=data.map((c,i)=>(statusFilter&&c.status!==statusFilter)?'':renderCourse(c,i)).join('')||'<div class="empty">등록된 과정이 없습니다.</div>';observe()}
 function renderGlobal(){const el=$('#globalDiscussion');if(!el)return;el.contentEditable=editMode?'true':'false';el.spellcheck=false;el.dataset.ph=editMode?'전체 교육에 공통으로 논의할 내용을 입력하세요. (예: 전체 일정, 예산, 플랫폼 선정, 공통 평가 방식)':'아직 등록된 공통 논의 Point가 없습니다.';if(document.activeElement!==el)el.innerHTML=rich(meta.discussion)}
 function renderAll(){normalize();renderGlobal();document.body.classList.toggle('editing',editMode);renderStatusFilter();renderStats();renderCards();renderToc();renderCourses()}
 
@@ -526,19 +566,19 @@ $('#courses').addEventListener('paste',e=>{if(!editMode)return;const text=e.clip
 /* ---------- 비밀번호 ----------
    주의: 브라우저에서 확인하는 간이 잠금입니다. 소스 코드를 볼 수 있는 사람은 우회할 수 있으니,
    Supabase 연결 시 서버에서 확인하는 방식으로 바꾸세요. (비밀번호 원문 대신 SHA-256 값만 저장) */
-/* 비밀번호는 Supabase 서버에서 확인합니다 (페이지에 비밀번호를 넣지 않음) */
+const PAGE_PW_HASH='33dd3a877cd2771451522799da5ab359b53c53c9a7f968eff3afbf21737a05e9';
+const EDIT_PW_HASH='314f04b30f62e0056bd059354a5536fb2e302107eed143b5fa2aa0bbba07f608';
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let editUnlocked=false;
 function setEdit(on){editMode=on;$('#editBtn').classList.toggle('on',editMode);$('#editBtn').textContent=editMode?'편집 완료':'편집 모드';renderAll();toast(editMode?'편집 모드: 글자를 눌러 바로 고칠 수 있습니다':'편집을 마쳤습니다')}
 function openPw(){$('#pwErr').textContent='';$('#pwInput').value='';$('#pwModal').classList.add('on');setTimeout(()=>$('#pwInput').focus(),0)}
 function closePw(){$('#pwModal').classList.remove('on')}
-$('#pwForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#pwInput').value.trim();const {data:ok,error}=await db.rpc('cur_check_edit',{p_pw:pw});if(!error&&ok===true){editPw=pw;editUnlocked=true;closePw();await reload();setEdit(true)}else{$('#pwErr').textContent='비밀번호가 맞지 않습니다.';$('#pwForm').classList.remove('shake');void $('#pwForm').offsetWidth;$('#pwForm').classList.add('shake');$('#pwInput').select()}});
+$('#pwForm').addEventListener('submit',async e=>{e.preventDefault();if(await sha256($('#pwInput').value.trim())===EDIT_PW_HASH){editUnlocked=true;closePw();setEdit(true)}else{$('#pwErr').textContent='비밀번호가 맞지 않습니다.';$('#pwForm').classList.remove('shake');void $('#pwForm').offsetWidth;$('#pwForm').classList.add('shake');$('#pwInput').select()}});
 $('#pwCancel').addEventListener('click',closePw);
 $('#pwModal').addEventListener('click',e=>{if(e.target.id==='pwModal')closePw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pwModal').classList.contains('on'))closePw()});
-$('#fileSaveBtn').addEventListener('click',saveNow);
-$('#importBtn').addEventListener('click',()=>$('#importFile').click());
-$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importLocal(f)});
-$('#editBtn').addEventListener('click',async()=>{if(editMode){if(dirty)await saveNow();if(dirty&&!confirm('저장되지 않은 변경이 있습니다. 그래도 편집을 끝낼까요?'))return;editUnlocked=false;editPw='';setEdit(false);setState('');return}openPw()});
+$('#fileSaveBtn').addEventListener('click',saveToFile);
+$('#editBtn').addEventListener('click',()=>{if(editMode){editUnlocked=false;setEdit(false);return}openPw()});
 $('#printBtn').addEventListener('click',()=>{if(!editMode)return;const prev={...views};data.forEach(c=>views[c.id]='chapters');editMode=false;renderAll();document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing');Object.assign(views,prev);editMode=true;renderAll()},100)});
 $('#search').addEventListener('input',e=>{query=e.target.value.trim();renderCourses()});
 
@@ -571,12 +611,7 @@ $('#fmtWeight').addEventListener('change',e=>{if(e.target.value)wrapStyle('font-
 let io=null;
 function observe(){io?.disconnect();io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.id===en.target.id))})},{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.course').forEach(s=>io.observe(s))}
 
-/* 입장: 비밀번호가 맞아야 서버가 내용을 보내줍니다 */
-async function reload(){const pw=sessionStorage.getItem('lges-cur-pw');const {data:doc,error}=await db.rpc('cur_load',{p_pw:pw});if(error)throw error;applyDoc(doc);renderAll()}
-async function enter(pw){const {data:doc,error}=await db.rpc('cur_load',{p_pw:pw});if(error)return error;sessionStorage.setItem('lges-cur-pw',pw);applyDoc(doc);document.body.classList.remove('locked');$('#gate')?.remove();renderAll();return null}
-function gateError(msg){$('#gateErr').textContent=msg;const f=$('#gateForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#gatePw').select()}
-$('#gateForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){gateError('Supabase 연결 정보를 확인해 주세요.');return}const btn=e.target.querySelector('button');btn.disabled=true;$('#gateErr').textContent='확인 중…';const err=await enter($('#gatePw').value.trim());btn.disabled=false;if(err)gateError(/비밀번호/.test(err.message)?'비밀번호가 맞지 않습니다.':'서버 연결 오류: '+err.message)});
-(async()=>{const pw=sessionStorage.getItem('lges-cur-pw');if(pw&&db){const err=await enter(pw);if(err)sessionStorage.removeItem('lges-cur-pw')}})();
-</script>
-</body>
-</html>
+async function unlockPage(){document.body.classList.remove('locked');$('#gate').remove();renderAll()}
+if(sessionStorage.getItem('lges-cur-ok')==='1')unlockPage();
+else $('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#gatePw').value.trim();if(await sha256(v)===PAGE_PW_HASH){sessionStorage.setItem('lges-cur-ok','1');unlockPage()}else{$('#gateErr').textContent='비밀번호가 맞지 않습니다.';const f=$('#gateForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#gatePw').select()}});
+</script></body></html>

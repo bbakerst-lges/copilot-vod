@@ -618,4 +618,33 @@ function observe(){io?.disconnect();io=new IntersectionObserver(entries=>{entrie
 async function unlockPage(){document.body.classList.remove('locked');$('#gate').remove();renderAll()}
 if(sessionStorage.getItem('lges-cur-ok')==='1')unlockPage();
 else $('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#gatePw').value.trim();if(await sha256(v)===PAGE_PW_HASH){sessionStorage.setItem('lges-cur-ok','1');unlockPage()}else{$('#gateErr').textContent='비밀번호가 맞지 않습니다.';const f=$('#gateForm');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#gatePw').select()}});
-</script></body></html>
+</script>
+<!-- ▼ 영상 보기 버튼 (이 덩어리 전체를 </body> 바로 앞에 붙여넣으세요) ▼ -->
+<style>
+.titleRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.titleRow h2{margin:0!important}
+.videoBtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--c);color:#fff!important;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s,box-shadow .15s}
+.videoBtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px color-mix(in srgb,var(--c) 38%,transparent)}
+.videoBtn i{width:22px;height:22px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center}
+@media print{.videoBtn{display:none!important}}
+</style>
+<script>
+(function(){
+  /* 영상 링크와, 버튼을 붙일 과정 순서 (1부터 셈: 2 = 두 번째 과정, 3 = 세 번째 과정) */
+  var VIDEO_URL='https://drive.google.com/drive/folders/1vcE3ZapmjzRSsoGMH6E2IUCDfp1_x9IZ?usp=sharing';
+  var VIDEO_COURSES=[2,3];
+
+  if(typeof renderCourse!=='function'||typeof renderCourses!=='function')return;
+  var original=renderCourse;
+  var icon='<i><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></i>';
+  renderCourse=function(c,i){
+    var html=original(c,i);
+    if(VIDEO_COURSES.indexOf(i+1)<0)return html;
+    var btn='<a class="videoBtn" href="'+VIDEO_URL+'" target="_blank" rel="noopener noreferrer" title="영상 보기 (새 창)">'+icon+'영상 보기</a>';
+    return html.replace(/(<h2 data-key="name"[^>]*>[\s\S]*?<\/h2>)/,'<div class="titleRow">$1'+btn+'</div>');
+  };
+  if(!document.body.classList.contains('locked'))renderCourses();
+})();
+</script>
+<!-- ▲ 영상 보기 버튼 끝 ▲ -->
+</body></html>
